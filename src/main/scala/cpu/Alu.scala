@@ -13,7 +13,7 @@ class Alu_io extends Bundle {
     /// TODO ///
     val rs1_data = Input(UInt(32.W)) // connect to data_read1 in Regfile.scala
     val rs2_data = Input(UInt(32.W)) // connect to data_read2 in Regfile.scala
-    val imm = Input(UInt(32.W))
+    val imm = Input(UInt(32.W)) // connect to imm in Decoder.scala
     val AluCrl = Input(UInt(5.W)) // connect to ctrlALUOp in Bundle.scala
     val pc = Input(UInt(32.W)) // current pc
 }
@@ -56,45 +56,47 @@ class Alu extends Module {
             alu_result := (io.rs1_data.asSInt < io.rs2_data.asSInt).asUInt
         }
         is (OP_SLL) {
-            alu_result := io.rs1_data << io.rs2_data(4,0)
+            alu_result := io.rs1_data << io.rs2_data(4, 0)
         }
         is (OP_SRL) {
-            alu_result := io.rs1_data >> io.rs2_data(4,0)
+            alu_result := io.rs1_data >> io.rs2_data(4, 0)
         }
         // shift right arithmetic
         is (OP_SRA) {
             alu_result := (io.rs1_data.asSInt >> io.rs2_data(4,0)).asUInt
         }
         is (OP_BEQ) {
-            jump_addr := (io.pc.asSInt + imm.asSInt).asUInt
+            jump_addr := (io.pc.asSInt + io.imm.asSInt).asUInt
             to_branch := (io.rs1_data === io.rs2_data)
         }
         is (OP_BNE) {
-            jump_addr := (io.pc.asSInt + imm.asSInt).asUInt
+            jump_addr := (io.pc.asSInt + io.imm.asSInt).asUInt
             to_branch := (io.rs1_data =/= io.rs2_data)
         }
         is (OP_BLT) {
-            jump_addr := (io.pc.asSInt + imm.asSInt).asUInt
+            jump_addr := (io.pc.asSInt + io.imm.asSInt).asUInt
             to_branch := (io.rs1_data.asSInt < io.rs2_data.asSInt)
         }
         is (OP_BGE) {
-            jump_addr := (io.pc.asSInt + imm.asSInt).asUInt
+            jump_addr := (io.pc.asSInt + io.imm.asSInt).asUInt
             to_branch := (io.rs1_data.asSInt >= io.rs2_data.asSInt)
         }
         is (OP_JAL) {            
-            jump_addr := (io.pc.asSInt + imm.asSInt).asUInt
+            jump_addr := (io.pc.asSInt + io.imm.asSInt).asUInt
             alu_result := io.pc + 4.U
+            to_branch := true.B
         }
         // set LSB to 0
         is (OP_JALR) {
-            jump_addr := ((io.rs1_data.asSInt + imm.asSInt).asUInt) & (~1.U(32.W))
+            jump_addr := ((io.rs1_data.asSInt + io.imm.asSInt).asUInt) & (~1.U(32.W))
             alu_result := io.pc + 4.U
+            to_branch := true.B
         }
         is (OP_LUI) {
-            alu_result := io.imm << 12
+            alu_result := io.imm
         }
         is (OP_AUIPC) {
-            alu_result := io.pc + (io.imm << 12)
+            alu_result := io.pc + io.imm
         }
     }
 

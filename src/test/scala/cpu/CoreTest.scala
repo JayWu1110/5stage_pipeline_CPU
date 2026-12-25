@@ -17,6 +17,14 @@ trait CoreTestFunc {
     val max_cycle = 20000
     dut.clock.setTimeout(0)
 
+    // release reset signal
+    //println("=== Initializing Reset ===")
+    //dut.reset.poke(true.B)  // 啟用 reset
+    //dut.clock.step(1)       // 推進時鐘 
+    //dut.reset.poke(false.B) // 釋放 reset
+    dut.clock.step(1)       // 推進時鐘
+    //println("=== Reset Released ===")
+
     // read golden memory
     val golden_mem = Array.fill(1024)(0)
     val golden_lines = Source.fromFile(golden_file)

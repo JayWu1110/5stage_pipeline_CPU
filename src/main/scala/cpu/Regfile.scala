@@ -33,5 +33,5 @@ class Regfile extends Module {
     // write
     when(io.ctrlRegWrite && io.reg_addr.rd_addr =/= 0.U) {
         regs(io.reg_addr.rd_addr) := io.data_write
-
+    }
 }
