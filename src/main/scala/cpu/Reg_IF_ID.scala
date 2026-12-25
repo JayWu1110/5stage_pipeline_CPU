@@ -22,7 +22,7 @@ class Reg_IF_ID extends Module {
 
     // if stall is true, hold the current values
     when(io.flush) {
-        instr_reg := 0.U // Flush to NOP
+        instr_reg := "h00000013".U // Flush to NOP (addi x0, x0, 0)
         pc_reg := 0.U    
     } .elsewhen(!io.stall) {
         instr_reg := io.instr_in

@@ -82,7 +82,7 @@ class Core extends Module {
     
     reg_if_id.io.pc_in := RegNext(pc_handle.io.pc_next)//pc_handle.io.pc_next//
 
-    reg_if_id.io.flush := false.B
+    reg_if_id.io.flush := should_flush
 
     reg_if_id.io.instr_in := inst_mem.io.inst
     

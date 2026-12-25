@@ -8,7 +8,7 @@ A 32-bit, 5-stage pipelined CPU implemented in [Chisel](https://www.chisel-lang.
 *   **Hazard Resolution:** 
     *   **Data Forwarding:** Eliminates data hazards by forwarding results from EX/MEM and MEM/WB stages directly to the EX or ID stages.
     *   **Load-Use Stalls:** Automatically detects load-use dependencies and stalls the pipeline accordingly.
-    *   **Control Hazards:** Flushes pipeline stages (IF/ID, ID/EX) when a branch or jump is taken.
+    *   **Control Hazards:** When a branch or jump is taken, flush IF/ID and ID/EX.
 *   **Memory Integration:** Separate Instruction Memory (`InstMem`) and Data Memory (`DataMem`) with support for `.hex` file loading.
 *   **Automated Testing:** Built-in testbench using `Chiseltest` to verify execution against golden memory states.
 
